@@ -1,0 +1,50 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: gainsboro;
+}
+
+.card {
+  width: 25vw;
+  padding: 20px;
+  background-color: white;
+  border-radius: 50px;
+  box-shadow: 10px solid black;
+}
+
+.img {
+  border: 10px solid cyan;
+  border-radius: 50%;
+}
+
+.header {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.work {
+  margin-top: 15px;
+  color: indigo;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.about {
+  margin-bottom: 30px;
+}
+
+.icons i {
+  font-size: 2rem;
+  color: black;
+}
