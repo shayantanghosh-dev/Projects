@@ -23,6 +23,10 @@ A collection of small practice projects developed while learning web-development
 
 Clone the repository and open an exercise's `index.html` in a browser. Alternatively, serve from the repository root using `python -m http.server 8080` and open the chosen folder. Exercises are static, so no backend, database or user account is required.
 
+## Verification
+
+Run `node scripts/check-static.mjs` from the repository root to check JavaScript syntax and local HTML asset/link references. The check does not certify browser behavior, visual accessibility, third-party embeds, or backend security. The example login form is a visual exercise only and does not authenticate anyone. Streaming layout exercises are non-production reference exercises with unsupported footer destinations rendered as non-links.
+
 ## Scope
 
 These are learning exercises, including course-inspired material, not commercial products or claims of original ownership of third-party assets. For professionally deployed projects, see [DataPilot AI](https://github.com/shayantanghosh-dev/DataPilotAI), [ResolveIQ](https://github.com/shayantanghosh-dev/ResolveIQ) and [Stock Easy](https://github.com/shayantanghosh-dev/stock-easy).
