@@ -1,11 +1,1 @@
-let openBtn = document.getElementById('open-btn')
-let modalContainer = document.getElementById('modal-container')
-let closeBtn = document.getElementById('close-btn')
-
-openBtn.addEventListener('click',function(){
-    modalContainer.style.display = 'block'
-})
-
-closeBtn.addEventListener('click',function(){
-    modalContainer.style.display = 'none'
-})
+"use strict";const dialog=document.getElementById("modal"),trigger=document.getElementById("open-btn");trigger.onclick=()=>dialog.showModal();dialog.addEventListener("close",()=>trigger.focus());

@@ -1,6 +1,6 @@
-const toggleBtn = document.getElementById('toggleSidebar');
-const sidebar = document.getElementById('sidebar');
-
-toggleBtn.addEventListener('click', () => {
-  sidebar.classList.toggle('expanded');
-});
+"use strict";
+const titles=[["Northbound","Documentary","48 min","blue"],["Wild Signals","Nature","32 min","green"],["The Atlas Room","Drama","64 min","gold"],["Coastal Notes","Documentary","45 min","blue"],["Forest Archive","Nature","22 min","green"],["Glass House","Drama","52 min","gold"]];
+let saved;try{saved=new Set(JSON.parse(localStorage.getItem("streamshelf-saved")||"[]"))}catch{saved=new Set()}
+const root=document.querySelector("#titles"),q=document.querySelector("#query"),g=document.querySelector("#genre"),s=document.querySelector("#saved-only");
+function render(){const filtered=titles.filter(i=>i.join(" ").toLowerCase().includes(q.value.toLowerCase().trim())&&(!g.value||g.value===i[1])&&(!s.checked||saved.has(i[0])));document.querySelector("#count").textContent=filtered.length+" titles";root.replaceChildren();for(const i of filtered){let a=document.createElement("article");let art=document.createElement("div");art.className="art "+i[3];art.textContent=i[0].split(" ")[0].toUpperCase();let h=document.createElement("h3");h.textContent=i[0];let p=document.createElement("p");p.textContent=i[1]+" · "+i[2];let b=document.createElement("button");b.textContent=saved.has(i[0])?"Remove from saved":"Save title";b.setAttribute("aria-pressed",String(saved.has(i[0])));b.setAttribute("aria-label",(saved.has(i[0])?"Remove ":"Save ")+i[0]);b.onclick=()=>{saved.has(i[0])?saved.delete(i[0]):saved.add(i[0]);try{localStorage.setItem("streamshelf-saved",JSON.stringify([...saved]))}catch{}render()};a.append(art,h,p,b);root.append(a)}if(!filtered.length)root.textContent="No matching titles."}
+document.querySelector("#filters").addEventListener("submit",e=>e.preventDefault());q.oninput=g.onchange=s.onchange=render;render();

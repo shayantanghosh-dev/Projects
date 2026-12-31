@@ -1,19 +1,15 @@
-const getElement = (selector) => {
-  const element = document.querySelector(selector)
-
-  if (element) return element
-  throw Error(
-    `Please double check your class names, there is no ${selector} class`
-  )
-}
-
-const links = getElement('.nav-links')
-const navBtnDOM = getElement('.nav-btn')
-
-navBtnDOM.addEventListener('click', () => {
-  links.classList.toggle('show-links')
-})
-
-const date = getElement('#date')
-const currentYear = new Date().getFullYear()
-date.textContent = currentYear
+"use strict";
+const recipes=[
+{id:"carne",name:"Carne Asada",category:"Dinner",image:"recipe-1.jpeg",description:"Lime-marinated grilled beef with a simple herb finish.",time:"30–45 min plus marinating",ingredients:["Beef steak","Lime juice","Garlic","Cumin","Olive oil"],steps:["Mix lime, oil, garlic and cumin.","Marinate steak in the refrigerator.","Grill until cooked safely, rest and slice across the grain."]},
+{id:"ribs",name:"Greek Ribs",category:"Dinner",image:"recipe-2.jpeg",description:"Tender oven-baked ribs with lemon and oregano.",time:"2–3 hours",ingredients:["Pork ribs","Lemon","Oregano","Garlic","Olive oil"],steps:["Season ribs with lemon, oil, oregano and garlic.","Cover and bake until tender and fully cooked.","Rest, slice and serve with a vegetable side."]},
+{id:"soup",name:"Vegetable Soup",category:"Vegetarian",image:"recipe-3.jpeg",description:"A comforting vegetable and herb soup.",time:"40 min",ingredients:["Carrots","Potatoes","Onion","Vegetable broth","Herbs"],steps:["Chop vegetables into even pieces.","Simmer in broth until tender.","Season to taste and serve warm."]},
+{id:"pancakes",name:"Banana Pancakes",category:"Breakfast",image:"recipe-4.jpeg",description:"Soft banana pancakes for a simple breakfast.",time:"25 min",ingredients:["Ripe bananas","Flour","Milk","Egg","Baking powder"],steps:["Mash bananas, then whisk with milk and egg.","Stir in flour and baking powder gently.","Cook small portions on a warm pan until golden and cooked through."]}
+];const root=document.querySelector("#content"),v=document.body.dataset.view,params=new URLSearchParams(location.search),categories=["Dinner","Vegetarian","Breakfast"];
+const cards=xs=>'<div class="grid">'+xs.map(r=>`<a class="card" href="single-recipe.html?id=${r.id}"><img src="assets/recipes/${r.image}" alt="${r.name}"><div><h2>${r.name}</h2><p>${r.category} · ${r.time}</p></div></a>`).join("")+"</div>";
+if(v==="home"){root.innerHTML='<section class="hero"><div><h1>Good food starts with a few simple ingredients.</h1><p>Browse four recipe concepts with ingredients, preparation steps and category filtering.</p><a class="button" href="recipes.html">Browse recipes</a></div><img src="assets/main.jpeg" alt="Recipe collection"></section><h2>Featured recipes</h2>'+cards(recipes)}
+else if(v==="recipes"){root.innerHTML='<h1>Browse recipes</h1><form class="filter"><label>Search recipes<input id="search" type="search" placeholder="Recipe name"></label><label>Category<select id="category"><option value="">All</option>'+categories.map(c=>'<option>'+c+'</option>').join("")+'</select></label></form><p id="count" role="status"></p><div id="results"></div>';const search=document.querySelector("#search"),category=document.querySelector("#category");if(categories.includes(params.get("category")))category.value=params.get("category");function filter(){const r=recipes.filter(x=>x.name.toLowerCase().includes(search.value.toLowerCase())&&(!category.value||x.category===category.value));document.querySelector("#count").textContent=r.length+" recipes";document.querySelector("#results").innerHTML=cards(r)}search.oninput=category.onchange=filter;document.querySelector("form").onsubmit=e=>e.preventDefault();filter()}
+else if(v==="tags"){root.innerHTML='<h1>Recipe categories</h1><p>Choose a category to filter the collection.</p>'+categories.map(c=>`<a class="tag" href="tag-template.html?category=${c}">${c} · ${recipes.filter(r=>r.category===c).length}</a>`).join("")}
+else if(v==="detail"){const r=recipes.find(x=>x.id===params.get("id"))||recipes[3];root.innerHTML=`<a href="recipes.html">Back to recipes</a><section class="hero"><div><p>${r.category} · ${r.time}</p><h1>${r.name}</h1><p>${r.description}</p></div><img src="assets/recipes/${r.image}" alt="${r.name}"></section><div class="details"><article class="panel"><h2>Ingredients</h2><ul>${r.ingredients.map(x=>"<li>"+x+"</li>").join("")}</ul></article><article class="panel"><h2>Preparation</h2><ol>${r.steps.map(x=>"<li>"+x+"</li>").join("")}</ol></article></div>`}
+else if(v==="about"){root.innerHTML='<section class="hero"><div><h1>About Kitchen Notes</h1><p>This is a frontend practice collection with four illustrative recipes, a shared navigation, filtered lists and detail views.</p><a class="button" href="recipes.html">Browse recipes</a></div><img src="assets/about.jpeg" alt="Preparing food in a kitchen"></section>'}
+else if(v==="contact"){root.innerHTML='<h1>Feedback form exercise</h1><p>No message is sent or stored. Use sample data only.</p><form class="contact"><label>Sample name<input required maxlength="40" autocomplete="off"></label><label>Sample feedback<textarea required maxlength="400"></textarea></label><button>Validate sample</button><p role="status" id="status"></p></form>';document.querySelector("form").onsubmit=e=>{e.preventDefault();e.target.reset();document.querySelector("#status").textContent="Sample validated. Nothing was sent."}}
+else root.innerHTML='<h1>Page not found</h1><a href="index.html">Return to collection</a>';
