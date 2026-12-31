@@ -13,6 +13,10 @@
 
 <p align="center"><a href="#project-index">Project index</a> · <a href="#interaction-design">Interaction design</a> · <a href="#run-locally">Local setup</a> · <a href="#verification">Verification</a></p>
 
+[![Frontend Lab live gallery with twelve projects](docs/screenshots/gallery.jpg)](https://frontend-lab-shayantan.vercel.app/)
+
+<sub>Actual Chromium screenshot from static exercise verification, 31 December 2026.</sub>
+
 ## Overview
 
 [Explore the live gallery](https://frontend-lab-shayantan.vercel.app/), search by project or skill, filter by interaction/layout/game, and navigate straight to any exercise. The collection demonstrates progression from basic responsive layouts to client-side validation, stateful interactions and accessible browser controls. All projects run in a browser; no server accounts, payments, or credential submission are implemented.
